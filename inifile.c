@@ -592,7 +592,7 @@ struct ini_section *ini_look_server(struct ini_section *ini, struct uvaddr addr_
     struct ini_target *t;
     char buf1[INET_ADDRPORTSTRLEN], buf2[INET_ADDRPORTSTRLEN];
     char buf3[INET_ADDRPORTSTRLEN], buf4[INET_ADDRPORTSTRLEN];
-    char host[HOST_NAME_MAX] = {0}, *domain = NULL;
+    char host[TSWARP_HOST_SIZE] = {0}, *domain = NULL;
     int domainlen = 0;
 
     unsigned uport = htons(addr_u.ip_addr.ss_family == AF_INET ? SIN4_PORT(addr_u.ip_addr) : SIN6_PORT(addr_u.ip_addr));
@@ -621,7 +621,7 @@ struct ini_section *ini_look_server(struct ini_section *ini, struct uvaddr addr_
                     getnameinfo((struct sockaddr *)&addr_u.ip_addr, sizeof(addr_u.ip_addr),
                         host, sizeof host, 0, 0, NI_NAMEREQD) == 0 &&
                     !domain && (domain = strchr(host, '.'))) {
-                        domainlen = strnlen(++domain, HOST_NAME_MAX - 1);
+                        domainlen = strnlen(++domain, TSWARP_HOST_MAX);
                         printl(LOG_VERB, "IP: [%s] resolves to: [%s] domain: [%s]",
                             inet2str(&addr_u.ip_addr, buf1), host, domain ? : "");
                 }

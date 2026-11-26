@@ -114,7 +114,7 @@ typedef struct {
 
 /* Address type: atype max length */
 #define SOCKS5_ATYPE_IPV4_LEN   4
-#define SOCKS5_ATYPE_NAME_LEN   256                 /* 1 + HOST_NAME_MAX */
+#define SOCKS5_ATYPE_NAME_LEN   256                 /* TSWARP_HOST_SIZE */
 #define SOCKS5_ATYPE_IPV6_LEN   16
 
 typedef struct {
@@ -128,7 +128,7 @@ typedef struct {
                                                         0x01: IPv4 address
                                                         0x03: Domain name
                                                         0x04: IPv6 address */
-    uint8_t dsthost[1 + HOST_NAME_MAX + 2];         /* Destination address + port in a net byte order:
+    uint8_t dsthost[SOCKS5_ATYPE_NAME_LEN + 2];     /* Destination address + port in a net byte order:
                                                         IPv4 address:   4 bytes
                                                         Domain name:    1 byte Length + 1-255 bytes Name
                                                         IPv6 address:   16 bytes
@@ -198,7 +198,7 @@ typedef struct {
                                                         0x01: IPv4 address
                                                         0x03: Domain name
                                                         0x04: IPv6 address */
-    uint8_t bndaddrport[1 + HOST_NAME_MAX + 2];     /* A buffer to accomodate all types of addresses and a port */
+    uint8_t bndaddrport[SOCKS5_ATYPE_NAME_LEN + 2]; /* A buffer to accomodate all types of addresses and a port */
 } s5_reply;
 
 typedef struct {

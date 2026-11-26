@@ -586,11 +586,13 @@ uint8_t socks5_server_request(int socket, struct uvaddr *daddr) {
         break;
 
         case SOCKS5_ATYPE_NAME:
-            if (req->dsthost[0] > sizeof(daddr->name) - 1) {
-                printl(LOG_WARN, "Domain name too long");
+            if (!req->dsthost[0]) {
+                printl(LOG_WARN, "Invalid domain name length");
                 return SOCKS5_ATYPE_NONE;
             }
+
             memcpy(&daddr->name, req->dsthost + 1, req->dsthost[0]);
+            daddr->name[req->dsthost[0]] = '\0';
             daddr->ip_addr = str2inet(daddr->name, NULL);
             if (SA_FAMILY(daddr->ip_addr) == AF_INET)
                 SIN4_PORT(daddr->ip_addr) = (req->dsthost[2 + req->dsthost[0]] << 8) +

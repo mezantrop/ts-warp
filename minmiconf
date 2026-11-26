@@ -38,7 +38,7 @@ USR_BIN="/usr/bin/"                         # Hardcode mandatory defaults
 GREP=${USR_BIN}"grep"
 SED=${USR_BIN}"sed"
 MKTEMP=${USR_BIN}"mktemp"
-RM=${USR_BIN}"rm"
+RM="rm"
 UNAME=${USR_BIN}"uname"
 
 alias ESOFT="_EX=0"                         # return 1 on an error

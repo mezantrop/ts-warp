@@ -45,7 +45,7 @@ int http_server_request(int socket, struct uvaddr *daddr) {
 
     int rcount = 0;
     char *method = NULL, *url = NULL, *proto = NULL;
-    char host[HOST_NAME_MAX] = {0};
+    char host[TSWARP_HOST_SIZE] = {0};
     uint16_t port = 80;
 
     if ((rcount = recv(socket, &buf, sizeof(buf) - 1, 0)) == -1) {
@@ -65,8 +65,8 @@ int http_server_request(int socket, struct uvaddr *daddr) {
     url = strtok(NULL, " \t\r\n");
     proto = strtok(NULL, " \t\r\n");
 
-    if (!url) {
-        printl(LOG_WARN, "Unable to discover target host in the HTTP request");
+    if (!url || !proto) {
+        printl(LOG_WARN, "Incomplete HTTP request");
         return 1;
     }
 
@@ -102,7 +102,7 @@ int http_server_request(int socket, struct uvaddr *daddr) {
 /* ------------------------------------------------------------------------------------------------------------------ */
 int http_client_request(chs cs, struct sockaddr_storage *daddr, char *user, char *password, int sdpi) {
     char r[BUF_SIZE_1KB] = {0};
-    char b[HOST_NAME_MAX] = {0};
+    char b[INET_ADDRPORTSTRLEN] = {0};
     char usr_pwd_plain[BUF_SIZE_1KB] = {0};
     char *usr_pwd_base64;
     char *proto = NULL, *status = NULL, *reason = NULL;

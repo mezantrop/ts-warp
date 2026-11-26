@@ -92,7 +92,7 @@ _start() {
                         printf "FATAL: Unable to find any Linux firewall\n"
                         exit 1
             fi
-            log_size=$(stat -c "%s" "$tswarp_logfile")
+            [ -f "$tswarp_logfile" ] && log_size=$(stat -c "%s" "$tswarp_logfile")
             ;;
 
         Darwin|FreeBSD|OpenBSD)
@@ -115,7 +115,7 @@ _start() {
                     printf("load anchor \"ts-warp\" from \"%s\"\n", pf_conf)
                 }
             ' /etc/pf.conf | /sbin/pfctl -q -f -
-            log_size=$(stat -f "%z" "$tswarp_logfile")
+            [ -f "$tswarp_logfile" ] && log_size=$(stat -f "%z" "$tswarp_logfile")
             ;;
 
         *)

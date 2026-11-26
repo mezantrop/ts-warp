@@ -100,7 +100,7 @@ struct sockaddr_storage forward_ip(char *rev_ip) {
 
     char *suff = NULL;
     struct sockaddr_storage sa;
-    char buf[HOST_NAME_MAX] = {0};
+    char buf[INET_ADDRPORTSTRLEN] = {0};
 
 
     memset(&sa, 0, sizeof(sa));

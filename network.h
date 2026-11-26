@@ -101,15 +101,13 @@
 
 #define SIN_PORT(sa)    SA_FAMILY(sa) == AF_INET ? SIN4_PORT(sa) : SIN6_PORT(sa)
 
-#ifndef HOST_NAME_MAX
-    #define HOST_NAME_MAX 255
-#endif
-
+#define TSWARP_HOST_MAX 255
+#define TSWARP_HOST_SIZE (TSWARP_HOST_MAX + 1)
 
 /* ------------------------------------------------------------------------------------------------------------------ */
 typedef struct uvaddr {
     struct sockaddr_storage ip_addr;
-    char name[HOST_NAME_MAX];
+    char name[TSWARP_HOST_SIZE];
 } uvaddr;
 
 #define CHS_CHANNEL     0

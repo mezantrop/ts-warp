@@ -593,7 +593,7 @@ All parameters are optional:
         struct uvaddr tmp_daddr;
         unsigned int tmp_daddr_len = sizeof(tmp_daddr.ip_addr);
         memset(&tmp_daddr.ip_addr, 0, tmp_daddr_len);
-        memset(&tmp_daddr.name, 0, sizeof(tmp_daddr.name) - 1);
+        memset(&tmp_daddr.name, 0, sizeof(tmp_daddr.name));
         tmp_daddr.ip_addr.ss_family = caddr.ss_family;
 
         while (c) {
@@ -655,7 +655,7 @@ All parameters are optional:
             /* Initialize  daddr */
             daddr_len = sizeof(daddr.ip_addr);
             memset(&daddr.ip_addr, 0, daddr_len);
-            memset(&daddr.name, 0, sizeof(daddr.name) - 1);
+            memset(&daddr.name, 0, sizeof(daddr.name));
             daddr.ip_addr.ss_family = caddr.ss_family;
 
             ssock.t = CHS_SOCKET;                                       /* Type socket */

@@ -1,8 +1,11 @@
 # CHANGELOG
 
 * **2026.11.26  current**
+  * `HOST_NAME_MAX` replaced by `TSWARP_HOST_MAX` / `TSWARP_HOST_SIZE` to proper maintain DNS names length
+  * `ts-warp.sh`: `log_size` calculation issue fixed for the non-existing `logfile`
+  * `minmiconf`: updated to `1.1.1.3`
   * `http.c`, `network.c`: Vulnerability research and responsible disclosure by Dickson Wu (SEAL & CertiK)
-  * `minmiconf` updated to `1.1.1.2`
+  * `minmiconf`: updated to `1.1.1.2`
   * `gui-warp.py.in`: fixed `daemon_options` variable which could be unset in some cases
   * `gui-warp.py.in`, `gui-warp.py`:
     * `os.popen()` replaced by `subprocess.open()` because of deprication
