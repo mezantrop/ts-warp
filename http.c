@@ -48,7 +48,7 @@ int http_server_request(int socket, struct uvaddr *daddr) {
     char host[HOST_NAME_MAX] = {0};
     uint16_t port = 80;
 
-    if ((rcount = recv(socket, &buf, sizeof(buf), 0)) == -1) {
+    if ((rcount = recv(socket, &buf, sizeof(buf) - 1, 0)) == -1) {
         /* Quit immediately; no reply to the client */
         printl(LOG_WARN, "Unable to receive a request from the HTTP client");
         return 1;
@@ -65,12 +65,17 @@ int http_server_request(int socket, struct uvaddr *daddr) {
     url = strtok(NULL, " \t\r\n");
     proto = strtok(NULL, " \t\r\n");
 
+    if (!url) {
+        printl(LOG_WARN, "Unable to discover target host in the HTTP request");
+        return 1;
+    }
+
     /* printl(LOG_VERB, "URL: [%s]", url); */
-    if (sscanf(url, "https://%[a-zA-Z0-9.-]/", host) != 1)
-        if (sscanf(url, "http://%[a-zA-Z0-9.-]/", host) != 1)
-            if (sscanf(url, "%[a-zA-Z0-9.-]:%hu/", host, &port) != 2)
-                if (sscanf(url, "%[a-zA-Z0-9.-]:%hu", host, &port) != 2)
-                    if (sscanf(url, "%[a-zA-Z0-9.-]", host) != 1) {
+    if (sscanf(url, "https://%254[a-zA-Z0-9.-]/", host) != 1)
+        if (sscanf(url, "http://%254[a-zA-Z0-9.-]/", host) != 1)
+            if (sscanf(url, "%254[a-zA-Z0-9.-]:%hu/", host, &port) != 2)
+                if (sscanf(url, "%254[a-zA-Z0-9.-]:%hu", host, &port) != 2)
+                    if (sscanf(url, "%254[a-zA-Z0-9.-]", host) != 1) {
                         printl(LOG_WARN, "Unable to discover target host in the URL-part: [%s] of HTTP request", url);
                         return 1;
                     }

@@ -139,7 +139,7 @@ struct sockaddr_storage str2inet(char *str_addr, char *str_port) {
     memset(&hints, 0, sizeof(struct addrinfo));
     hints.ai_family = PF_UNSPEC;
     hints.ai_socktype = SOCK_STREAM;
-    if ((ret = getaddrinfo(str_addr, str_port, &hints, &res)) > 0)
+    if ((ret = getaddrinfo(str_addr, str_port, &hints, &res)) != 0)
         printl(LOG_CRIT, "Error resolving address [%s]:[%s]: [%s]", str_addr, str_port, gai_strerror(ret));
     else
         memmove(&a_ret, res->ai_addr, res->ai_addrlen);

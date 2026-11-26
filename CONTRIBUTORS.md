@@ -21,3 +21,7 @@
 * Sławomir Koper <slawomir.koper@gmail.com>
 * Stefan Hildebrandt
 * Tomasz Głowacki <tomasz.glowacki@kyndryl.com>
+
+## Security Acknowledgments
+
+* Dickson Wu (SEAL & CertiK) — vulnerability research and responsible disclosure

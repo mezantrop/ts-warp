@@ -1,6 +1,7 @@
 # CHANGELOG
 
-* **2026.10.09  current**
+* **2026.11.26  current**
+  * `http.c`, `network.c`: Vulnerability research and responsible disclosure by Dickson Wu (SEAL & CertiK)
   * `minmiconf` updated to `1.1.1.2`
   * `gui-warp.py.in`: fixed `daemon_options` variable which could be unset in some cases
   * `gui-warp.py.in`, `gui-warp.py`:
