@@ -281,16 +281,51 @@ int main (int argc, char* argv[]) {
                     /* Parse only QUERIES */
 
                     /* Parse DNS questions section */
-                    memset(str_buf, 0, sizeof(str_buf));
-                    qname = (char*)dns_buf + sizeof(dns_header);
-                    while (*qname) {
-                        strncat(str_buf, qname + 1, *qname);
-                        if (*(qname + *qname + 1) != 0) strcat(str_buf, ".");
-                        qname += *qname + 1;
+                    size_t name_len = 0;
+                    int name_terminated = 0;
+                    int bad_name = 0;
+                    char *qend = (char *)dns_buf + rec;
+
+                    str_buf[0] = '\0';
+                    qname = (char *)dns_buf + sizeof(dns_header);
+
+                    while (qname < qend) {
+                        unsigned char l = (unsigned char)*qname++;
+                        size_t separator;
+
+                        if (l == 0) {
+                            name_terminated = 1;
+                            break;
+                        }
+
+                        if (l > 63 || (size_t)(qend - qname) < (size_t)l) {
+                            bad_name = 1;
+                            break;
+                        }
+
+                        separator = name_len ? 1 : 0;
+                        if (name_len + separator + (size_t)l >= sizeof(str_buf)) {
+                            bad_name = 1;
+                            break;
+                        }
+
+                        if (separator) str_buf[name_len++] = '.';
+
+                        memcpy(str_buf + name_len, qname, l);
+                        name_len += l;
+                        str_buf[name_len] = '\0';
+
+                        qname += l;
                     }
+
+                    if (bad_name || !name_terminated || (size_t)(qend - qname) < 4) {
+                        printl(LOG_WARN, "Malformed DNS question in an %ld-byte packet, dropped", (long)rec);
+                        continue;
+                    }
+
                     dnsq.name = strdup(str_buf);
-                    dnsq.type = (uint16_t)(*(qname += 2));
-                    dnsq.classc = (uint16_t)(*(qname += 2));
+                    dnsq.type = (uint16_t)(((uint16_t)(unsigned char)qname[0] << 8) | (uint16_t)(unsigned char)qname[1]);
+                    dnsq.classc = (uint16_t)(((uint16_t)(unsigned char)qname[2] << 8) | (uint16_t)(unsigned char)qname[3]);
 
                     /* Save the raw query part to send it back in a reply */
                     dnsq_siz = rec - sizeof(dns_header);
