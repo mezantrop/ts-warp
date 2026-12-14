@@ -1,6 +1,10 @@
 # CHANGELOG
 
-* **2026.11.26  current**
+* **2026.12.14  current**
+  * `http.c`: Fixed potential stack memory disclosure in the internal HTTP proxy by validating HTTP requests and response length.
+    Thanks HoYeon Kuk <kukhoyeon07@gmail.com> for the findings
+  * `ns-warp.c`:  Fixed out-of-bounds writes in the DNS question-name loop.
+    Thanks Dakota agent, <dakota-23@ilands.app> and HoYeon Kuk <kukhoyeon07@gmail.com> who independently discovered the issue
   * `HOST_NAME_MAX` replaced by `TSWARP_HOST_MAX` / `TSWARP_HOST_SIZE` to proper maintain DNS names length
   * `ts-warp.sh`: `log_size` calculation issue fixed for the non-existing `logfile`
   * `minmiconf`: updated to `1.1.1.3`

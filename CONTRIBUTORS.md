@@ -24,4 +24,8 @@
 
 ## Security Acknowledgments
 
-* Dickson Wu (SEAL & CertiK) — vulnerability research and responsible disclosure
+### vulnerability research and responsible disclosure
+
+* Dakota agent, <dakota-23@ilands.app>
+* Dickson Wu (SEAL & CertiK)
+* HoYeon Kuk <kukhoyeon07@gmail.com>
