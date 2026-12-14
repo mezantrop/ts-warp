@@ -54,19 +54,24 @@ int http_server_request(int socket, struct uvaddr *daddr) {
         return 1;
     }
 
-    if (memcmp(HTTP_REQUEST_METHOD_CONNECT, &buf, strlen(HTTP_REQUEST_METHOD_CONNECT))) {
-        printl(LOG_WARN, "Incorrect HTTP method in the request");
-        return 1;
-    }
-
     /* Parse HTTP request */
     buf[rcount] = '\0';
     method = strtok(buf,  " \t\r\n");
     url = strtok(NULL, " \t\r\n");
     proto = strtok(NULL, " \t\r\n");
 
-    if (!url || !proto) {
+    if (!method || !url || !proto) {
         printl(LOG_WARN, "Incomplete HTTP request");
+        return 1;
+    }
+
+    if (strcmp(method, HTTP_REQUEST_METHOD_CONNECT)) {
+        printl(LOG_WARN, "Incorrect HTTP method in the request");
+        return 1;
+    }
+
+    if (strcmp(proto, "HTTP/1.0") && strcmp(proto, "HTTP/1.1")) {
+        printl(LOG_WARN, "Unsupported HTTP protocol version: [%s]", proto);
         return 1;
     }
 
@@ -88,7 +93,15 @@ int http_server_request(int socket, struct uvaddr *daddr) {
 
     /* TODO: Check connection; Reply real status */
     l = snprintf(rbuf, sizeof(rbuf), "%s %s OK\r\nProxy-agent: %s\r\n\r\n", proto, HTTP_RESPONSE_200, PROG_NAME_FULL);
-    if (l < 1 || send(socket, rbuf, l, 0) == -1) {
+
+    if (l < 1 || (size_t)l >= sizeof(rbuf)) {
+        printl(LOG_CRIT, "Unable to format HTTP reply");
+        return 1;
+    }
+
+    ssize_t sent = send(socket, rbuf, (size_t)l, 0);
+
+    if (sent < 0 || sent != (ssize_t)l) {
         printl(LOG_CRIT, "Unable to send reply to the HTTP client");
         return 1;
     }
